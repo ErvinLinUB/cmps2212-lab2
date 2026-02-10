@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>text-highlighter</title>
+
+    <style>
+        /* Task 2: CSS Classes  */
+        .highlight {
+            background-color: yellow;
+            padding: 10px;
+            border-left: 4px solid orange;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Part 3: Text Highlighter  -->
+    <!-- Task 1: HTML Structure -->
+
+    <h1 id="page-title">Text Highlighter</h1>
+
+    <p class="paragraph">
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Enim fugit debitis commodi, unde aut cumque culpa vitae, adipisci soluta, sed laboriosam molestias expedita repellendus quis quam quo ex minus aliquam.
+    </p>
+
+    <p class="paragraph">
+        Lorem ipsum dolor sit, amet consectetur adipisicing elit. Quis rerum ipsum expedita veniam praesentium magni, quibusdam quam molestias alias nobis eum consequatur voluptatibus pariatur sapiente molestiae! Ab delectus dolores natus.
+    </p>
+
+    <p class="paragraph">
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Ab ullam iste voluptatum facilis porro reiciendis, alias omnis delectus, temporibus officiis corrupti ipsum consectetur repudiandae accusantium at quam esse quis harum?
+    </p>
+
+    <p class="paragraph">
+        Lorem, ipsum dolor sit amet consectetur adipisicing elit. Minima pariatur eaque earum commodi laborum! Fugit, voluptates doloribus ullam facere temporibus aliquid cumque maiores perferendis ducimus autem libero consequatur iure tempore.
+    </p>
+
+    <button id="highlight-btn">Highlight All</button>
+    <button id="clear-btn">Clear Highlights</button>
+    <button id="toggle-btn">Toggle First Paragraph</button>
+
+    <script defer>
+        // Task 3: Event Handlers with classList 
+
+        // Select all paragraphs using querySelectorAll('.paragraph')
+        const paragraphs = document.querySelectorAll('.paragraph');
+        
+        // Select the first paragraph using querySelector('.paragraph')
+        const firstParagraph = document.querySelector('.paragraph');
+        
+        // Select all three buttons using getElementById()
+        const highlightBtn = document.getElementById('highlight-btn');
+        const clearBtn = document.getElementById('clear-btn');
+        const toggleBtn = document.getElementById('toggle-btn');
+        
+        // Add proper error checking for all elements
+        if (paragraphs.length === 0) {
+            console.error('No paragraphs found');
+        }
+        
+        if (!firstParagraph) {
+            console.error('First paragraph not found');
+        }
+        
+        if (!highlightBtn) {
+            console.error('Highlight button not found');
+        }
+        
+        if (!clearBtn) {
+            console.error('Clear button not found');
+        }
+        
+        if (!toggleBtn) {
+            console.error('Toggle button not found');
+        }
+        
+        // "Highlight All" button: Add the 'highlight' class to all paragraphs using classList.add()
+        highlightBtn.addEventListener('click', () => {
+            paragraphs.forEach(p => {
+                p.classList.add('highlight');
+            });
+        });
+        
+        // "Clear Highlights" button: Remove the 'highlight' class from all paragraphs using classList.remove()
+        clearBtn.addEventListener('click', () => {
+            paragraphs.forEach(p => {
+                p.classList.remove('highlight');
+            });
+        });
+        
+        // "Toggle First Paragraph" button: Toggle the 'highlight' class on the first paragraph only using classList.toggle()
+        toggleBtn.addEventListener('click', () => {
+            firstParagraph.classList.toggle('highlight');
+        });
+    </script>
+</body>
+</html>

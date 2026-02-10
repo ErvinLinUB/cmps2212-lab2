@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>color-changer</title>
+
+    <style>
+        /* Task 2: CSS Styling  */
+
+        .box {
+            width: 200px;
+            height: 200px;
+            background-color: lightgrey;
+            border: 2px solid black;
+            margin: 10px;
+            padding: 20px;
+            display: inline-block;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Part 2: Interactive Color Changer -->
+    <!-- Task 1: HTML Structure -->
+
+    <h1 id="main-heading">Color Changer Lab</h1>
+
+    <div class="box" id="box1">
+        Box1
+    </div>
+
+    <div class="box" id="box2">
+        Box2
+    </div>
+
+    <div class="box" id="box3">
+        Box3
+    </div>
+
+    <button id="btn-red">Make Red</button>
+    <button id="btn-blue">Make Blue</button>
+    <button id="btn-green">Make Green</button>
+
+    <button id="reset-btn">Reset All</button>
+
+    <script defer>
+        // Task 3: Event Handlers
+
+        // Select all three boxes using querySelectorAll()
+        const boxes = document.querySelectorAll('.box');
+        
+        // Select all four buttons using getElementById()
+        const redBtn = document.getElementById('btn-red');
+        const blueBtn = document.getElementById('btn-blue');
+        const greenBtn = document.getElementById('btn-green');
+        const resetBtn = document.getElementById('reset-btn');
+        
+        // Add proper error checking for all selected elements
+        if (boxes.length === 0) {
+            console.error('No boxes found');
+        }
+        
+        if (!redBtn) {
+            console.error('Red button not found');
+        }
+        
+        if (!blueBtn) {
+            console.error('Blue button not found');
+        }
+        
+        if (!greenBtn) {
+            console.error('Green button not found');
+        }
+        
+        if (!resetBtn) {
+            console.error('Reset button not found');
+        }
+        
+        // When "Make Red" is clicked, change all boxes to background-color: red
+        redBtn.addEventListener('click', () => {
+            boxes.forEach(box => {
+                box.style.backgroundColor = 'red';
+            });
+        });
+        
+        // When "Make Blue" is clicked, change all boxes to background-color: blue
+        blueBtn.addEventListener('click', () => {
+            boxes.forEach(box => {
+                box.style.backgroundColor = 'blue';
+            });
+        });
+        
+        // When "Make Green" is clicked, change all boxes to background-color: green
+        greenBtn.addEventListener('click', () => {
+            boxes.forEach(box => {
+                box.style.backgroundColor = 'green';
+            });
+        });
+        
+        // When "Reset All" is clicked, change all boxes back to background-color: lightgray
+        resetBtn.addEventListener('click', () => {
+            boxes.forEach(box => {
+                box.style.backgroundColor = 'lightgray';
+            });
+        });
+    </script>
+</body>
+</html>

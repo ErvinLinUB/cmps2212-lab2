@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>dom-practice</title>
+</head>
+
+<body>
+    <!-- Part 1: DOM Selection Practice -->
+    <!-- Task 1: Setup HTML Structure  -->
+      
+    <h1 id="title">DOM Selection Lab</h1>
+    
+    <p class="info">Lorem ipsum dolor sit amet consectetur adipisicing elit. Eius officiis fugit illo aliquam eum sit culpa non. Debitis quaerat ullam aut officiis recusandae id nesciunt. Dolores atque non voluptate voluptas.</p>
+
+    <p class="info">Lorem ipsum dolor sit amet consectetur adipisicing elit. Ducimus aut at quidem tempora esse dolorum magnam eveniet obcaecati nisi necessitatibus optio aspernatur enim vitae accusamus voluptatum aliquid quae, velit molestiae!</p>
+
+    <p class="info">Lorem ipsum dolor sit amet consectetur, adipisicing elit. Voluptas vel similique laudantium ipsa repellendus ab commodi sapiente eum error eligendi, iste suscipit rem autem beatae soluta inventore quia doloremque recusandae.</p>
+
+    <div id="container">
+        <button class="action-btn">Action Button 1</button>
+        <button class="action-btn">Action Button 2</button>
+        <button id="special-btn">Special Button</button>
+    </div>
+
+    <script defer>
+        // Task 2: Implement DOM Selection with Error Handling
+        
+        // Use getElementById() to select the title element
+        const title = document.getElementById("title");
+        // Check if the element exists before logging it
+        if (!title) {
+            console.error("Title element not found");
+        } else {
+            console.log("Title:", title);
+        }
+        
+        // Use querySelector() to select the first paragraph with class "info"
+        const firstParagraph = document.querySelector(".info");
+        // Check if the element exists before logging it
+        if (!firstParagraph) {
+            console.error("No paragraph with class 'info' found");
+        } else {
+            console.log("First info paragraph:", firstParagraph);
+        }
+        
+        // Use querySelectorAll() to select all buttons with class "action-btn"
+        const actionButtons = document.querySelectorAll(".action-btn");
+        // Check if any elements were found (length > 0) before logging
+        if (actionButtons.length === 0) {
+            console.error("No buttons with class 'action-btn' found");
+        } else {
+            console.log("Action buttons:", actionButtons);
+        }
+    </script>
+</body>
+</html>
